@@ -1,91 +1,75 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Shubhadeep (jazzstack)</title>
-  <meta name="description" content="Shubhadeep — building small open-source tools for Linux and the web.">
-  <meta name="color-scheme" content="light dark">
-  <meta property="og:title" content="Shubhadeep (jazzstack)">
-  <meta property="og:description" content="Building small open-source tools for Linux and the web.">
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+  <title>Shubhadeep, Software Developer</title>
+  <meta name="description" content="Shubhadeep (jazzstack), software developer building small open-source tools for Linux and the web.">
+  <meta name="keywords" content="developer,software,engineer,jazzstack,linux,c,open,source,tools">
+  <meta property="og:title" content="Shubhadeep, Software Developer">
+  <meta property="og:site_name" content="Shubhadeep, Software Developer">
+  <meta property="og:description" content="Shubhadeep (jazzstack), software developer building small open-source tools for Linux and the web.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://jazzstack.github.io/">
+  <meta property="og:image" content="https://github.com/jazzstack.png">
+  <meta name="twitter:card" content="summary">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ctext y='14' font-size='14'%3E%3E_%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle theme" aria-pressed="false">[ light ]</button>
+  <div id="app">
+    <div id="top-mode-btn" aria-label="Toggle color mode">
+      <span id="mode-label" role="button" tabindex="0">light mode</span>
+    </div>
 
-  <main class="wrap">
-    <header class="intro">
-      <img class="avatar" src="https://github.com/jazzstack.png" alt="jazzstack avatar" width="120" height="120">
-      <p class="eyebrow">~/jazzstack</p>
-      <h1>Shubhadeep</h1>
-      <p class="lede">writing code one token at a time.</p>
-    </header>
+    <div class="container main-content">
+      <section class="section active" id="home" data-route="home">
+        <img class="avatar" src="https://github.com/jazzstack.png" width="130" height="130" alt="jazzstack avatar">
+        <h1>Shubhadeep</h1>
+        <p>Hi, I'm a software developer building small open-source tools for Linux and the web.</p>
+        <ul>
+          <li><a href="#work" data-link="work">Software</a></li>
+          <li><a href="#about" data-link="about">About</a></li>
+          <li><a href="#contact" data-link="contact">Contact</a></li>
+          <li><a href="https://github.com/jazzstack" target="_blank" rel="noreferrer">GitHub</a></li>
+        </ul>
+      </section>
 
-    <section>
-      <h2>about</h2>
-      <p>
-        I build small, useful open-source tools — mostly Linux CLIs and low-level
-        experiments. I like software that does one job, explains itself, and stays
-        out of the way.
-      </p>
-    </section>
+      <section class="section" id="work" data-route="work">
+        <a id="back-link" href="#home" data-link="home">Back</a>
+        <h1>Software</h1>
+        <p>A few small tools I built and use in real life.</p>
+        <ul class="list">
+          <li><a href="https://github.com/jazzstack/diskhawk" target="_blank" rel="noreferrer">diskhawk</a> — find what's eating your disk space.</li>
+          <li><a href="https://github.com/jazzstack/proclens" target="_blank" rel="noreferrer">proclens</a> — inspect running processes by CPU, memory, or name.</li>
+          <li><a href="https://github.com/jazzstack/repocheck" target="_blank" rel="noreferrer">repocheck</a> — health-check a folder of git repos.</li>
+          <li><a href="https://github.com/jazzstack/ssrf-lint" target="_blank" rel="noreferrer">ssrf-lint</a> — catch risky URLs before your app fetches them.</li>
+          <li><a href="https://github.com/jazzstack/payload-vault" target="_blank" rel="noreferrer">payload-vault</a> — local, searchable payload cookbook for the terminal.</li>
+          <li><a href="https://github.com/jazzstack/portwatch" target="_blank" rel="noreferrer">portwatch</a> — show which process owns a port.</li>
+          <li><a href="https://github.com/jazzstack/razer-c-drivers" target="_blank" rel="noreferrer">razer-c-drivers</a> — minimal C kernel driver for Razer mice on Linux.</li>
+        </ul>
+      </section>
 
-    <section>
-      <h2>projects</h2>
-      <ul class="list">
-        <li>
-          <a href="https://github.com/jazzstack/diskhawk">diskhawk</a>
-          <span class="sep">—</span>
-          <span>find what's eating your disk space</span>
-        </li>
-        <li>
-          <a href="https://github.com/jazzstack/proclens">proclens</a>
-          <span class="sep">—</span>
-          <span>inspect running processes by CPU, memory, or name</span>
-        </li>
-        <li>
-          <a href="https://github.com/jazzstack/repocheck">repocheck</a>
-          <span class="sep">—</span>
-          <span>health-check a folder of git repos</span>
-        </li>
-        <li>
-          <a href="https://github.com/jazzstack/ssrf-lint">ssrf-lint</a>
-          <span class="sep">—</span>
-          <span>catch risky URLs before your app fetches them</span>
-        </li>
-        <li>
-          <a href="https://github.com/jazzstack/payload-vault">payload-vault</a>
-          <span class="sep">—</span>
-          <span>local, searchable payload cookbook for the terminal</span>
-        </li>
-        <li>
-          <a href="https://github.com/jazzstack/portwatch">portwatch</a>
-          <span class="sep">—</span>
-          <span>show which process owns a port</span>
-        </li>
-        <li>
-          <a href="https://github.com/jazzstack/razer-c-drivers">razer-c-drivers</a>
-          <span class="sep">—</span>
-          <span>minimal C kernel driver for Razer mice on Linux</span>
-        </li>
-      </ul>
-    </section>
+      <section class="section" id="about" data-route="about">
+        <a id="back-link-about" class="back-link" href="#home" data-link="home">Back</a>
+        <h1>About</h1>
+        <p>I'm Shubhadeep, also known as <strong>jazzstack</strong> online. I like building software that is small, readable, and useful.</p>
+        <p>Most of what I publish is learned in public: Linux command-line tools, security-minded utilities, and low-level experiments in C. I care more about practical tools than big demos.</p>
+        <p>Writing code one token at a time.</p>
+      </section>
 
-    <section>
-      <h2>links</h2>
-      <ul class="links">
-        <li><a href="https://github.com/jazzstack">github</a></li>
-        <li><a href="https://github.com/jazzstack?tab=repositories">repositories</a></li>
-      </ul>
-    </section>
-
-    <footer class="footer">
-      <p><span class="prompt">$</span> echo "keep it small."</p>
-    </footer>
-  </main>
+      <section class="section" id="contact" data-route="contact">
+        <a id="back-link-contact" class="back-link" href="#home" data-link="home">Back</a>
+        <h1>Contact</h1>
+        <p>The easiest way to reach me is on GitHub.</p>
+        <ul class="list">
+          <li><a href="https://github.com/jazzstack" target="_blank" rel="noreferrer">github.com/jazzstack</a></li>
+          <li><a href="https://github.com/jazzstack?tab=repositories" target="_blank" rel="noreferrer">repositories</a></li>
+        </ul>
+      </section>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>

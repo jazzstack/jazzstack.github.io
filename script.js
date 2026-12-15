@@ -1,34 +1,52 @@
 (() => {
-  const storageKey = "theme";
-  const root = document.body;
-  const toggle = document.getElementById("theme-toggle");
-  const media = window.matchMedia("(prefers-color-scheme: dark)");
+  const body = document.body;
+  const label = document.getElementById('mode-label');
+  const sections = Array.from(document.querySelectorAll('[data-route]'));
+  const storageKey = 'theme';
 
-  const stored = () => {
+  function getPreferredTheme() {
     try {
-      return localStorage.getItem(storageKey);
-    } catch {
-      return null;
+      const saved = localStorage.getItem(storageKey);
+      if (saved === 'dark' || saved === 'light') return saved;
+    } catch (_) {}
+    return 'dark';
+  }
+
+  function applyTheme(theme) {
+    const dark = theme === 'dark';
+    body.classList.toggle('dark', dark);
+    label.textContent = dark ? 'light mode' : 'dark mode';
+  }
+
+  function toggleTheme() {
+    const next = body.classList.contains('dark') ? 'light' : 'dark';
+    try { localStorage.setItem(storageKey, next); } catch (_) {}
+    applyTheme(next);
+  }
+
+  function showRoute(route) {
+    const name = sections.some((s) => s.dataset.route === route) ? route : 'home';
+    sections.forEach((section) => {
+      section.classList.toggle('active', section.dataset.route === name);
+    });
+    window.scrollTo(0, 0);
+  }
+
+  function routeFromHash() {
+    const hash = window.location.hash.replace(/^#/, '').trim();
+    return hash || 'home';
+  }
+
+  label.addEventListener('click', toggleTheme);
+  label.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      toggleTheme();
     }
-  };
-
-  const apply = (theme) => {
-    const dark = theme === "dark";
-    root.classList.toggle("dark", dark);
-    toggle.textContent = dark ? "[ dark ]" : "[ light ]";
-    toggle.setAttribute("aria-pressed", String(dark));
-  };
-
-  const initial = stored() || (media.matches ? "dark" : "light");
-  apply(initial);
-
-  toggle.addEventListener("click", () => {
-    const next = root.classList.contains("dark") ? "light" : "dark";
-    try {
-      localStorage.setItem(storageKey, next);
-    } catch {
-      // Ignore storage failures; theme still works for this session.
-    }
-    apply(next);
   });
+
+  window.addEventListener('hashchange', () => showRoute(routeFromHash()));
+
+  applyTheme(getPreferredTheme());
+  showRoute(routeFromHash());
 })();

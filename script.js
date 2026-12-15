@@ -1,21 +1,21 @@
-(() => {
+﻿(() => {
   const body = document.body;
   const label = document.getElementById('mode-label');
   const sections = Array.from(document.querySelectorAll('[data-route]'));
   const storageKey = 'theme';
 
-  function getPreferredTheme() {
-    try {
-      const saved = localStorage.getItem(storageKey);
-      if (saved === 'dark' || saved === 'light') return saved;
-    } catch (_) {}
-    return 'dark';
-  }
-
   function applyTheme(theme) {
     const dark = theme === 'dark';
     body.classList.toggle('dark', dark);
     label.textContent = dark ? 'light mode' : 'dark mode';
+  }
+
+  function getInitialTheme() {
+    try {
+      const saved = localStorage.getItem(storageKey);
+      if (saved === 'dark' || saved === 'light') return saved;
+    } catch (_) {}
+    return 'light';
   }
 
   function toggleTheme() {
@@ -47,6 +47,6 @@
 
   window.addEventListener('hashchange', () => showRoute(routeFromHash()));
 
-  applyTheme(getPreferredTheme());
+  applyTheme(getInitialTheme());
   showRoute(routeFromHash());
 })();
